@@ -1,12 +1,303 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoSignal</title>
+    <meta name="theme-color" content="#071521">
+    <title>EcoSignal | Environmental Protection</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #071521;
+            color: #f2f7fa;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 22px 20px;
+            background: #0c2232;
+            border-bottom: 1px solid #1c3b4e;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            background: #00b894;
+            color: #06251f;
+            border-radius: 13px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .brand h1 {
+            font-size: 21px;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            color: #9db4c3;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        main {
+            padding: 22px 18px 100px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .welcome {
+            margin-bottom: 24px;
+        }
+
+        .welcome h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #9db4c3;
+            line-height: 1.5;
+        }
+
+        .section-title {
+            font-size: 17px;
+            margin-bottom: 13px;
+        }
+
+        .risk-card {
+            background: #10372f;
+            border: 1px solid #087e63;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .risk-label {
+            color: #8ce4c5;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .risk-value {
+            font-size: 27px;
+            font-weight: bold;
+            margin: 12px 0 8px;
+        }
+
+        .risk-card p {
+            color: #b6d8cf;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            background: #39d6a0;
+            border-radius: 50%;
+            margin-right: 7px;
+        }
+
+        .map-placeholder {
+            background: #102a3b;
+            border: 1px solid #25485d;
+            border-radius: 18px;
+            min-height: 190px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .map-placeholder .map-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .map-placeholder p {
+            color: #9db4c3;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .metric {
+            background: #102a3b;
+            border: 1px solid #25485d;
+            padding: 17px;
+            border-radius: 16px;
+        }
+
+        .metric .icon {
+            font-size: 22px;
+        }
+
+        .metric h3 {
+            font-size: 13px;
+            color: #9db4c3;
+            margin: 12px 0 7px;
+        }
+
+        .metric strong {
+            font-size: 19px;
+        }
+
+        .metric small {
+            display: block;
+            color: #7895a7;
+            margin-top: 6px;
+        }
+
+        .network-card {
+            background: #102a3b;
+            border: 1px solid #25485d;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 25px;
+        }
+
+        .network-card p {
+            color: #9db4c3;
+            font-size: 13px;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        .report-button {
+            width: 100%;
+            padding: 17px;
+            background: #00b894;
+            color: #06251f;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #0c2232;
+            border-top: 1px solid #25485d;
+            padding: 15px;
+            text-align: center;
+            color: #9db4c3;
+            font-size: 12px;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>EcoSignal</h1>
-    <p>Community-powered environmental protection.</p>
+
+<header>
+    <div class="brand">
+        <div class="logo">E</div>
+        <div>
+            <h1>EcoSignal</h1>
+            <p>COMMUNITY ENVIRONMENTAL PROTECTION</p>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="welcome">
+        <h2>Environmental Command Centre</h2>
+        <p>Monitor environmental threats, share reports and protect your community.</p>
+    </section>
+
+    <h3 class="section-title">Current Risk Status</h3>
+
+    <section class="risk-card">
+        <div class="risk-label">DEMO STATUS · NOT LIVE DATA</div>
+        <div class="risk-value">Monitoring Initialised</div>
+        <p><span class="status-dot"></span>EcoSignal is ready for monitoring setup.</p>
+    </section>
+
+    <h3 class="section-title">Flood Monitoring Map</h3>
+
+    <section class="map-placeholder">
+        <div>
+            <div class="map-icon">🗺️</div>
+            <h3>Interactive Map Coming Soon</h3>
+            <p>Location data and flood-risk visualisation will appear here.</p>
+        </div>
+    </section>
+
+    <h3 class="section-title">Environmental Indicators</h3>
+
+    <section class="grid">
+        <div class="metric">
+            <div class="icon">🌧️</div>
+            <h3>Rainfall</h3>
+            <strong>-- mm/h</strong>
+            <small>Awaiting data</small>
+        </div>
+
+        <div class="metric">
+            <div class="icon">🌊</div>
+            <h3>Water Level</h3>
+            <strong>-- cm</strong>
+            <small>Awaiting data</small>
+        </div>
+
+        <div class="metric">
+            <div class="icon">📍</div>
+            <h3>Location</h3>
+            <strong>Not set</strong>
+            <small>Location unavailable</small>
+        </div>
+
+        <div class="metric">
+            <div class="icon">📡</div>
+            <h3>Nearby Network</h3>
+            <strong>Not connected</strong>
+            <small>Offline network not configured</small>
+        </div>
+    </section>
+
+    <h3 class="section-title">Community Network</h3>
+
+    <section class="network-card">
+        <h3>📡 EcoSignal Nearby Network</h3>
+        <p>Our offline communication system will allow participating devices to exchange emergency information without internet access.</p>
+    </section>
+
+    <button class="report-button" onclick="alert('Community reporting will be available in a future update.')">
+        + Submit Environmental Report
+    </button>
+</main>
+
+<nav>
+    EcoSignal · Community Protection · Version 0.1
+</nav>
+
 </body>
 </html>

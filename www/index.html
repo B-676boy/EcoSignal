@@ -236,9 +236,9 @@
     <h3 class="section-title">Current Risk Status</h3>
 
     <section class="risk-card">
-        <div class="risk-label">DEMO STATUS · NOT LIVE DATA</div>
-        <div class="risk-value">Monitoring Initialised</div>
-        <p><span class="status-dot"></span>EcoSignal is ready for monitoring setup.</p>
+        <div class="risk-label">MONITORING STATUS</div>
+<div class="risk-value">Rainfall Data Connected</div>
+<p>Flood-risk assessment is not yet active.</p>
     </section>
 
     <h3 class="section-title">Flood Monitoring Map</h3>
@@ -257,9 +257,22 @@
         <div class="metric">
             <div class="icon">🌧️</div>
             <h3>Rainfall</h3>
-            <strong>-- mm/h</strong>
-            <small>Awaiting data</small>
-        </div>
+<strong id="rainfall-value">-- mm</strong>
+<small id="rainfall-status">Connecting to Open-Meteo...</small>
+ </div>
+ <div class="metric">
+    <div class="icon">🌧️</div>
+    <h3>Rainfall (Last Hour)</h3>
+    <strong id="rainfall-hour">-- mm</strong>
+    <small>Hourly accumulation</small>
+</div>
+
+<div class="metric">
+    <div class="icon">🌧️</div>
+    <h3>Rainfall (Last 24 Hours)</h3>
+    <strong id="rainfall-24h">-- mm</strong>
+    <small>Daily accumulation</small>
+</div>
 
         <div class="metric">
             <div class="icon">🌊</div>
@@ -270,9 +283,9 @@
 
         <div class="metric">
             <div class="icon">📍</div>
-            <h3>Location</h3>
-            <strong>Not set</strong>
-            <small>Location unavailable</small>
+<h3>Location</h3>
+<strong id="location-value">Pokuase</strong>
+<small>Ghana · Fixed monitoring area</small>
         </div>
 
         <div class="metric">
@@ -298,6 +311,71 @@
 <nav>
     EcoSignal · Community Protection · Version 0.1
 </nav>
+<script>
+    const latitude = 5.70;
+    const longitude = -0.28;
 
+    async function fetchWeather() {
+        const value = document.getElementById("rainfall-value");
+        const status = document.getElementById("rainfall-status");
+
+        
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=precipitation&hourly=precipitation&past_days=1&forecast_days=1&timezone=Africa%2FAccra`;
+        try {
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error("Weather request failed");
+            }
+
+            const data = await response.json();
+            const hourlyTimes = data.hourly.time;
+const hourlyRain = data.hourly.precipitation;
+
+const now = new Date(data.current.time);
+
+let rainfallLast24Hours = 0;
+let rainfallLastHour = 0;
+
+for (let i = 0; i < hourlyTimes.length; i++) {
+    const hourTime = new Date(hourlyTimes[i]);
+    const difference = (now - hourTime) / 3600000;
+
+    if (difference >= 0 && difference <= 24) {
+        rainfallLast24Hours += hourlyRain[i] || 0;
+    }
+
+    if (difference >= 0 && difference <= 1) {
+        rainfallLastHour += hourlyRain[i] || 0;
+    }
+}
+
+document.getElementById("rainfall-hour").textContent =
+    rainfallLastHour.toFixed(2) + " mm";
+
+document.getElementById("rainfall-24h").textContent =
+    rainfallLast24Hours.toFixed(2) + " mm";
+
+            value.textContent = `${data.current.precipitation} mm`;
+            const updatedTime = new Date(
+    data.current.time
+).toLocaleTimeString("en-GH", {
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Africa/Accra"
+});
+
+status.textContent =
+    `Last ${data.current.interval / 60} min · ${updatedTime} · Open-Meteo`;
+        } catch (error) {
+            value.textContent = "-- mm";
+            status.textContent = "Weather data unavailable";
+            console.error(error);
+        }
+    }
+
+    fetchWeather();
+    setInterval(fetchWeather, 300000);
+</script>
 </body>
 </html>
